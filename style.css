@@ -45,17 +45,23 @@ button { cursor: pointer; }
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
 }
-.header-inner { min-height: 72px; display: flex; align-items: center; gap: 20px; justify-content: space-between; }
-.site-logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); }
-.logo-text { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+.header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.site-logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); flex-shrink: 0; }
+.logo-text { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
 .desktop-nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
 .desktop-nav a { text-decoration: none; color: var(--text); font-size: .95rem; }
 .desktop-nav a:hover { color: var(--accent-soft); }
 .header-actions { display: flex; align-items: center; gap: 16px; }
 
-/* Иконки в шапке ПК */
-.header-socials { display: flex; gap: 8px; position: relative; z-index: 110; }
-.header-socials a { display: inline-flex; color: var(--muted); transition: color 0.2s; }
+/* Жестко фиксируем размер иконок в шапке ПК */
+.header-socials { display: flex; gap: 8px; }
+.header-socials a { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); transition: color 0.2s; }
 .header-socials a:hover { color: var(--accent-soft); }
 .header-socials svg { width: 20px; height: 20px; pointer-events: none; }
 
@@ -65,24 +71,8 @@ button { cursor: pointer; }
 .mobile-nav a { text-decoration: none; display: block; padding: 8px 0; }
 
 /* Соцсети в мобильном меню */
-.mobile-socials {
-  display: flex;
-  gap: 12px;
-  padding: 16px 20px;
-  border-top: 1px solid var(--line);
-}
-.mobile-socials a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--accent-soft);
-  background: var(--surface-2);
-  text-decoration: none;
-}
+.mobile-socials { display: flex; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--line); }
+.mobile-socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; color: var(--accent-soft); background: var(--surface-2); text-decoration: none; }
 .mobile-socials svg { width: 22px; height: 22px; pointer-events: none; }
 
 /* Кнопки */
@@ -300,11 +290,14 @@ button { cursor: pointer; }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
-/* Медиа */
+/* Медиа-запросы (Адаптивность) */
 @media (max-width: 900px) {
-  .desktop-nav { display: none; }
-  .menu-toggle { display: inline-flex; }
+  .desktop-nav { display: none; } /* Скрываем десктопное меню */
+  .header-socials { display: none; } /* Скрываем соцсети в шапке */
+  .header-actions .btn { display: none; } /* Скрываем кнопку "Тест-драйв" в шапке */
+  .menu-toggle { display: inline-flex; } /* Показываем кнопку "Меню" */
 }
+
 @media (max-width: 767px) {
   .section { padding: 48px 0; }
   .hero {
@@ -314,13 +307,13 @@ button { cursor: pointer; }
       linear-gradient(135deg, #0E1116, #1F2630 55%, #2E7CF6);
   }
   .hero-advantages { grid-template-columns: 1fr; }
-  .header-socials { display: none; } /* Скрываем верхние соцсети на телефоне */
-  .header-actions .btn { display: none; } /* Скрываем кнопку тест-драйв в шапке */
 }
+
 @media (max-width: 359px) {
   .container { padding: 0 14px; }
   .form-actions .btn, .hero-actions .btn { width: 100%; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
