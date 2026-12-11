@@ -1,1 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Orbita Drive Concept — демо-каталог автомобилей и форма заявки</title>
+  <meta name="description" content="Учебный прототип автомобильной витрины: каталог по классам, финансовые карточки, сервис и форма заявки. Названия и данные вымышлены.">
+  <meta property="og:title" content="Orbita Drive Concept — UX-кейс автомобильной витрины">
+  <meta property="og:description" content="Демонстрационный концепт каталога электромобилей, гибридов и коммерческого транспорта. Не является действующим дилером.">
+  <meta property="og:image" content="assets/images/og-orbita-1200x630.webp">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Orbita Drive Concept",
+    "description": "Учебный концепт автомобильной витрины",
+    "url": "https://your-pages-address/"
+  }
+  </script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" focusable="false">
+    <defs>
+      <symbol id="icon-credit" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M3 10h18" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-leasing" viewBox="0 0 24 24">
+        <path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M11 11l9 9M17 17l3-3M19 19l2-2" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-wrench" viewBox="0 0 24 24">
+        <path d="M14 6l4 4-8 8H6v-4l8-8zM4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-parts" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 11v4M10 13h4" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-tradein" viewBox="0 0 24 24">
+        <path d="M4 9h12l-3-3M20 15H8l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24">
+        <path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M5 4h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-telegram" viewBox="0 0 24 24">
+        <path d="M22 3L2 11l6 2 2 6 3-4 5 4 4-16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-viber" viewBox="0 0 24 24">
+        <path d="M7 4h10a3 3 0 013 3v8a3 3 0 01-3 3h-4l-4 3v-3H7a3 3 0 01-3-3V7a3 3 0 013-3z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M9 9c1 2 2 3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-youtube" viewBox="0 0 24 24">
+        <path d="M23 12s0-3.5-.5-5a2.7 2.7 0 00-1.9-1.9C18.9 4.5 12 4.5 12 4.5s-6.9 0-8.6.6A2.7 2.7 0 001.5 7C1 8.5 1 12 1 12s0 3.5.5 5a2.7 2.7 0 001.9 1.9c1.7.6 8.6.6 8.6.6s6.9 0 8.6-.6a2.7 2.7 0 001.9-1.9c.5-1.5.5-5 .5-5z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M10 15.5v-7l6 3.5-6 3.5z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-tiktok" viewBox="0 0 24 24">
+        <path d="M16 3v3.2a5 5 0 003.7 4.8V14a8 8 0 01-3.8-1v4.5a5.3 5.3 0 11-5.3-5.3c.3 0 .6 0 .9.1V15a2 2 0 102 2V3z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-body" viewBox="0 0 24 24">
+        <path d="M3 16l2-5h14l2 5v3H3v-3zM5 16h14" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="7" cy="19" r="1.5" fill="currentColor"/>
+        <circle cx="17" cy="19" r="1.5" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9L19 17z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8L12 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="#hero" aria-label="Orbita Drive Concept — на главную">
+        <span class="logo-text">Orbita Drive <span style="color: var(--accent-soft); font-weight:400;">Concept</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="#models">Модели</a></li>
+          <li><a href="#finance">Финансы</a></li>
+          <li><a href="#dealers">Локации</a></li>
+          <li><a href="#service">Сервис</a></li>
+          <li><a href="#trust">Новости</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="phone-link" href="#">
+          <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+          <span>Демо-контакт</span>
+        </a>
+        <a class="btn btn-primary" href="#contacts">Тест-драйв</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">Меню</button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="Мобильная навигация" hidden>
+      <ul>
+        <li><a href="#models">Модели</a></li>
+        <li><a href="#finance">Финансы</a></li>
+        <li><a href="#dealers">Локации</a></li>
+        <li><a href="#service">Сервис</a></li>
+        <li><a href="#trust">Новости</a></li>
+        <li><a href="#contacts">Тест-драйв</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero reveal">
+      <div class="container hero-content">
+        <h1>Orbita Drive Concept: витрина гибридов, электромобилей и коммерческого транспорта</h1>
+        <p class="hero-subtitle">Учебный прототип витрины: фильтр моделей, финансовые карточки, сервис и форма заявки. Названия, характеристики и контакты вымышлены.</p>
+        <p class="hero-promo">Демо-проект для портфолио: интерфейс показан на условных данных, без реальных цен и юридических обязательств.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#models">Подобрать автомобиль</a>
+          <a class="btn btn-ghost" href="#contacts">Оставить заявку</a>
+        </div>
+        <div class="hero-advantages">
+          <div class="hero-advantage" tabindex="0" role="button" data-href="#finance">
+            <strong>Кредит и лизинг</strong>
+            <span>Демонстрация финансовых карточек</span>
+          </div>
+          <div class="hero-advantage" tabindex="0" role="button" data-href="#dealers">
+            <strong>Локации</strong>
+            <span>Примеры карточек адресов</span>
+          </div>
+          <div class="hero-advantage" tabindex="0" role="button" data-href="#service">
+            <strong>Сервис</strong>
+            <span>Демонстрация блока услуг</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="section section-light reveal">
+      <div class="container">
+        <h2>Модели</h2>
+        <div class="filters" role="group" aria-label="Фильтр моделей">
+          <button class="filter-pill active" type="button" data-filter="all">Все</button>
+          <button class="filter-pill" type="button" data-filter="hybrid">Гибриды</button>
+          <button class="filter-pill" type="button" data-filter="ev">Электромобили</button>
+          <button class="filter-pill" type="button" data-filter="suv">Кроссоверы</button>
+          <button class="filter-pill" type="button" data-filter="sedan">Седаны</button>
+          <button class="filter-pill" type="button" data-filter="commercial">Фургоны</button>
+          <button class="filter-pill" type="button" data-filter="pickup">Пикапы</button>
+        </div>
+        <div id="modelsGrid" class="model-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="finance" class="section section-dark reveal">
+      <div class="container">
+        <h2>Финансовые программы</h2>
+        <p class="section-lead">Ставки и платежи — условные данные для демонстрации интерфейса. Оставьте заявку, чтобы увидеть работу формы.</p>
+        <div id="financeGrid" class="finance-grid"></div>
+      </div>
+    </section>
+
+    <section id="steps" class="section section-light reveal">
+      <div class="container">
+        <h2>Как купить</h2>
+        <ol class="steps">
+          <li><strong>Подбираете модель или оставляете заявку</strong><span>Изучите карточки и отфильтруйте подходящий класс.</span></li>
+          <li><strong>Менеджер присылает комплектацию, платёж и наличие</strong><span>Уточнит цены и финансовые условия по вашей заявке.</span></li>
+          <li><strong>Проходите тест-драйв</strong><span>Согласуйте время и место.</span></li>
+          <li><strong>Оформляете кредит, лизинг или рассрочку и забираете автомобиль</strong><span>Финальные условия подтверждает менеджер.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="dealers" class="section section-dark reveal">
+      <div class="container">
+        <h2>Локации (Демо)</h2>
+        <div id="dealersGrid" class="dealer-grid"></div>
+      </div>
+    </section>
+
+    <section id="service" class="section section-light reveal">
+      <div class="container">
+        <h2>Сервис владельцам</h2>
+        <div class="service-grid">
+          <article class="service-card">
+            <svg aria-hidden="true"><use href="#icon-shield"/></svg>
+            <h3>Гарантия</h3>
+            <p>Условия подтверждает официальный дилер.</p>
+            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+          </article>
+          <article class="service-card">
+            <svg aria-hidden="true"><use href="#icon-wrench"/></svg>
+            <h3>ТО и диагностика</h3>
+            <p>Регламент и стоимость работ подтверждает сервисный центр.</p>
+            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+          </article>
+          <article class="service-card">
+            <svg aria-hidden="true"><use href="#icon-parts"/></svg>
+            <h3>Оригинальные запчасти</h3>
+            <p>Наличие и сроки поставки уточняются индивидуально.</p>
+            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+          </article>
+          <article class="service-card">
+            <svg aria-hidden="true"><use href="#icon-body"/></svg>
+            <h3>Кузовной ремонт</h3>
+            <p>Оценка повреждений и сроки ремонта — по запросу.</p>
+            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+          </article>
+          <article class="service-card">
+            <svg aria-hidden="true"><use href="#icon-sparkle"/></svg>
+            <h3>Детейлинг</h3>
+            <p>Пакеты услуг и цены требуют подтверждения.</p>
+            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+          </article>
+          <article class="service-card">
+            <svg aria-hidden="true"><use href="#icon-star"/></svg>
+            <h3>Программа лояльности</h3>
+            <p>Условия будут описаны владельцем.</p>
+            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="section section-dark reveal">
+      <div class="container">
+        <h2>Доверие и новости</h2>
+        <div class="trust-grid">
+          <article class="trust-card" data-bg="trust-production">
+            <h3>Производство</h3>
+            <p>Демонстрационная карточка о производстве.</p>
+          </article>
+          <article class="trust-card" data-bg="trust-winter">
+            <h3>Тест-драйвы</h3>
+            <p>Материалы и фото добавляет владелец.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Достижения</h3>
+            <p>Подтверждённые материалы подставит владелец.</p>
+          </article>
+        </div>
+        <div id="newsGrid" class="news-grid"></div>
+        <div class="socials" aria-label="Социальные сети">
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#icon-youtube"/></svg></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#icon-telegram"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-light reveal">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section section-dark reveal">
+      <div class="container">
+        <h2>Заявка</h2>
+        <form id="contactForm" class="contact-form" novalidate>
+          <label>Имя *<input id="name" name="name" type="text" autocomplete="name" required placeholder="Ваше имя"></label>
+          <label>Телефон *<input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required></label>
+          <label>Модель *
+            <select id="model" name="model" required>
+              <option value="">Выберите модель</option>
+            </select>
+          </label>
+          <label>Локация
+            <select id="center" name="center">
+              <option value="">Любая удобная</option>
+            </select>
+          </label>
+          <label>Тема заявки *
+            <select id="topic" name="topic" required>
+              <option value="">Выберите тему</option>
+              <option>Тест-драйв</option>
+              <option>Кредит или лизинг</option>
+              <option>Наличие и цена</option>
+              <option>Трейд-ин</option>
+              <option>Сервис</option>
+            </select>
+          </label>
+          <label>Канал ответа
+            <select id="channel" name="channel">
+              <option>Telegram</option>
+              <option>Viber</option>
+              <option>Телефон</option>
+              <option>Email</option>
+            </select>
+          </label>
+          <label>Комментарий<textarea id="comment" name="comment" rows="3" placeholder="Вопросы, удобное время, ссылки"></textarea></label>
+          <label class="checkbox-label">
+            <input id="consent" name="consent" type="checkbox" required>
+            <span>Согласен на обработку персональных данных. <a href="#" aria-label="Политика обработки персональных данных">Политика</a></span>
+          </label>
+          <div class="form-actions">
+            <button id="sendTelegram" class="btn btn-primary" type="button">Отправить в Telegram</button>
+            <button id="copyRequest" class="btn btn-ghost" type="button">Скопировать текст заявки</button>
+          </div>
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Orbita Drive Concept</strong>
+        <p>Учебный UX-кейс. Бренд, модели, адреса и характеристики вымышлены; проект не относится к действующему автодилеру.</p>
+      </div>
+      <div>
+        <strong>Демо-контакты</strong>
+        <p>Email: demo@example.com</p>
+        <p>Telegram: @demo_concept</p>
+      </div>
+      <div>
+        <strong>Навигация</strong>
+        <p>
+          <a href="#models">Модели</a> · <a href="#finance">Финансы</a> ·
+          <a href="#dealers">Локации</a> · <a href="#service">Сервис</a> ·
+          <a href="#trust">Новости</a>
+        </p>
+        <p>
+          <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a> ·
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a> ·
+          <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a> ·
+          <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        </p>
+      </div>
+      <div>
+        <strong>Документы</strong>
+        <p>Юридическая строка: демонстрационный проект.</p>
+        <p><a href="#">Политика обработки персональных данных</a></p>
+        <p>© <span id="year"></span> Orbita Drive Concept.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
