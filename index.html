@@ -10,7 +10,10 @@
   <meta property="og:description" content="Демонстрационный концепт каталога электромобилей, гибридов и коммерческого транспорта. Не является действующим дилером.">
   <meta property="og:image" content="assets/images/og-orbita-1200x630.webp">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  
+  <!-- Новая стильная иконка сайта (SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1116'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232E7CF6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4' fill='none' stroke='%237DD3FC' stroke-width='2' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+  
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <script type="application/ld+json">
@@ -141,205 +144,203 @@
       </div>
     </nav>
   </header>
-
   <main>
-    <section id="hero" class="hero reveal">
-      <div class="container hero-content">
-        <h1>Orbita Drive Concept: витрина гибридов, электромобилей и коммерческого транспорта</h1>
-        <p class="hero-subtitle">Учебный прототип витрины: фильтр моделей, финансовые карточки, сервис и форма заявки. Названия, характеристики и контакты вымышлены.</p>
-        <p class="hero-promo">Демо-проект для портфолио: интерфейс показан на условных данных, без реальных цен и юридических обязательств.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#models">Подобрать автомобиль</a>
-          <a class="btn btn-ghost" href="#contacts">Оставить заявку</a>
+  <section id="hero" class="hero reveal">
+    <div class="container hero-content">
+      <h1>Orbita Drive Concept: витрина гибридов, электромобилей и коммерческого транспорта</h1>
+      <p class="hero-subtitle">Учебный прототип витрины: фильтр моделей, финансовые карточки, сервис и форма заявки. Названия, характеристики и контакты вымышлены.</p>
+      <p class="hero-promo">Демо-проект для портфолио: интерфейс показан на условных данных, без реальных цен и юридических обязательств.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#models">Подобрать автомобиль</a>
+        <a class="btn btn-ghost" href="#contacts">Оставить заявку</a>
+      </div>
+      <div class="hero-advantages">
+        <div class="hero-advantage" tabindex="0" role="button" data-href="#finance">
+          <strong>Кредит и лизинг</strong>
+          <span>Демонстрация финансовых карточек</span>
         </div>
-        <div class="hero-advantages">
-          <div class="hero-advantage" tabindex="0" role="button" data-href="#finance">
-            <strong>Кредит и лизинг</strong>
-            <span>Демонстрация финансовых карточек</span>
-          </div>
-          <div class="hero-advantage" tabindex="0" role="button" data-href="#dealers">
-            <strong>Локации</strong>
-            <span>Примеры карточек адресов</span>
-          </div>
-          <div class="hero-advantage" tabindex="0" role="button" data-href="#service">
-            <strong>Сервис</strong>
-            <span>Демонстрация блока услуг</span>
-          </div>
+        <div class="hero-advantage" tabindex="0" role="button" data-href="#dealers">
+          <strong>Локации</strong>
+          <span>Примеры карточек адресов</span>
         </div>
-      </div>
-    </section>
-
-    <section id="models" class="section section-light reveal">
-      <div class="container">
-        <h2>Модели</h2>
-        <div class="filters" role="group" aria-label="Фильтр моделей">
-          <button class="filter-pill active" type="button" data-filter="all">Все</button>
-          <button class="filter-pill" type="button" data-filter="hybrid">Гибриды</button>
-          <button class="filter-pill" type="button" data-filter="ev">Электромобили</button>
-          <button class="filter-pill" type="button" data-filter="suv">Кроссоверы</button>
-          <button class="filter-pill" type="button" data-filter="sedan">Седаны</button>
-          <button class="filter-pill" type="button" data-filter="commercial">Фургоны</button>
-          <button class="filter-pill" type="button" data-filter="pickup">Пикапы</button>
-        </div>
-        <div id="modelsGrid" class="model-grid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section id="finance" class="section section-dark reveal">
-      <div class="container">
-        <h2>Финансовые программы</h2>
-        <p class="section-lead">Ставки и платежи — условные данные для демонстрации интерфейса. Оставьте заявку, чтобы увидеть работу формы.</p>
-        <div id="financeGrid" class="finance-grid"></div>
-      </div>
-    </section>
-
-    <section id="steps" class="section section-light reveal">
-      <div class="container">
-        <h2>Как купить</h2>
-        <ol class="steps">
-          <li><strong>Подбираете модель или оставляете заявку</strong><span>Изучите карточки и отфильтруйте подходящий класс.</span></li>
-          <li><strong>Менеджер присылает комплектацию, платёж и наличие</strong><span>Уточнит цены и финансовые условия по вашей заявке.</span></li>
-          <li><strong>Проходите тест-драйв</strong><span>Согласуйте время и место.</span></li>
-          <li><strong>Оформляете кредит, лизинг или рассрочку и забираете автомобиль</strong><span>Финальные условия подтверждает менеджер.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="dealers" class="section section-dark reveal">
-      <div class="container">
-        <h2>Локации (Демо)</h2>
-        <div id="dealersGrid" class="dealer-grid"></div>
-      </div>
-    </section>
-
-    <section id="service" class="section section-light reveal">
-      <div class="container">
-        <h2>Сервис владельцам</h2>
-        <div class="service-grid">
-          <article class="service-card">
-            <svg aria-hidden="true"><use href="#icon-shield"/></svg>
-            <h3>Гарантия</h3>
-            <p>Условия подтверждает официальный дилер.</p>
-            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
-          </article>
-          <article class="service-card">
-            <svg aria-hidden="true"><use href="#icon-wrench"/></svg>
-            <h3>ТО и диагностика</h3>
-            <p>Регламент и стоимость работ подтверждает сервисный центр.</p>
-            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
-          </article>
-          <article class="service-card">
-            <svg aria-hidden="true"><use href="#icon-parts"/></svg>
-            <h3>Оригинальные запчасти</h3>
-            <p>Наличие и сроки поставки уточняются индивидуально.</p>
-            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
-          </article>
-          <article class="service-card">
-            <svg aria-hidden="true"><use href="#icon-body"/></svg>
-            <h3>Кузовной ремонт</h3>
-            <p>Оценка повреждений и сроки ремонта — по запросу.</p>
-            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
-          </article>
-          <article class="service-card">
-            <svg aria-hidden="true"><use href="#icon-sparkle"/></svg>
-            <h3>Детейлинг</h3>
-            <p>Пакеты услуг и цены требуют подтверждения.</p>
-            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
-          </article>
-          <article class="service-card">
-            <svg aria-hidden="true"><use href="#icon-star"/></svg>
-            <h3>Программа лояльности</h3>
-            <p>Условия будут описаны владельцем.</p>
-            <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
-          </article>
+        <div class="hero-advantage" tabindex="0" role="button" data-href="#service">
+          <strong>Сервис</strong>
+          <span>Демонстрация блока услуг</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="trust" class="section section-dark reveal">
-      <div class="container">
-        <h2>Доверие и новости</h2>
-        <div class="trust-grid">
-          <article class="trust-card" data-bg="trust-production">
-            <h3>Производство</h3>
-            <p>Демонстрационная карточка о производстве.</p>
-          </article>
-          <article class="trust-card" data-bg="trust-winter">
-            <h3>Тест-драйвы</h3>
-            <p>Материалы и фото добавляет владелец.</p>
-          </article>
-          <article class="trust-card">
-            <h3>Достижения</h3>
-            <p>Подтверждённые материалы подставит владелец.</p>
-          </article>
+  <section id="models" class="section section-light reveal">
+    <div class="container">
+      <h2>Модели</h2>
+      <div class="filters" role="group" aria-label="Фильтр моделей">
+        <button class="filter-pill active" type="button" data-filter="all">Все</button>
+        <button class="filter-pill" type="button" data-filter="hybrid">Гибриды</button>
+        <button class="filter-pill" type="button" data-filter="ev">Электромобили</button>
+        <button class="filter-pill" type="button" data-filter="suv">Кроссоверы</button>
+        <button class="filter-pill" type="button" data-filter="sedan">Седаны</button>
+        <button class="filter-pill" type="button" data-filter="commercial">Фургоны</button>
+        <button class="filter-pill" type="button" data-filter="pickup">Пикапы</button>
+      </div>
+      <div id="modelsGrid" class="model-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="finance" class="section section-dark reveal">
+    <div class="container">
+      <h2>Финансовые программы</h2>
+      <p class="section-lead">Ставки и платежи — условные данные для демонстрации интерфейса. Оставьте заявку, чтобы увидеть работу формы.</p>
+      <div id="financeGrid" class="finance-grid"></div>
+    </div>
+  </section>
+
+  <section id="steps" class="section section-light reveal">
+    <div class="container">
+      <h2>Как купить</h2>
+      <ol class="steps">
+        <li><strong>Подбираете модель или оставляете заявку</strong><span>Изучите карточки и отфильтруйте подходящий класс.</span></li>
+        <li><strong>Менеджер присылает комплектацию, платёж и наличие</strong><span>Уточнит цены и финансовые условия по вашей заявке.</span></li>
+        <li><strong>Проходите тест-драйв</strong><span>Согласуйте время и место.</span></li>
+        <li><strong>Оформляете кредит, лизинг или рассрочку и забираете автомобиль</strong><span>Финальные условия подтверждает менеджер.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="dealers" class="section section-dark reveal">
+    <div class="container">
+      <h2>Локации (Демо)</h2>
+      <div id="dealersGrid" class="dealer-grid"></div>
+    </div>
+  </section>
+
+  <section id="service" class="section section-light reveal">
+    <div class="container">
+      <h2>Сервис владельцам</h2>
+      <div class="service-grid">
+        <article class="service-card">
+          <svg aria-hidden="true"><use href="#icon-shield"/></svg>
+          <h3>Гарантия</h3>
+          <p>Условия подтверждает официальный дилер.</p>
+          <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+        </article>
+        <article class="service-card">
+          <svg aria-hidden="true"><use href="#icon-wrench"/></svg>
+          <h3>ТО и диагностика</h3>
+          <p>Регламент и стоимость работ подтверждает сервисный центр.</p>
+          <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+        </article>
+        <article class="service-card">
+          <svg aria-hidden="true"><use href="#icon-parts"/></svg>
+          <h3>Оригинальные запчасти</h3>
+          <p>Наличие и сроки поставки уточняются индивидуально.</p>
+          <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+        </article>
+        <article class="service-card">
+          <svg aria-hidden="true"><use href="#icon-body"/></svg>
+          <h3>Кузовной ремонт</h3>
+          <p>Оценка повреждений и сроки ремонта — по запросу.</p>
+          <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+        </article>
+        <article class="service-card">
+          <svg aria-hidden="true"><use href="#icon-sparkle"/></svg>
+          <h3>Детейлинг</h3>
+          <p>Пакеты услуг и цены требуют подтверждения.</p>
+          <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+        </article>
+        <article class="service-card">
+          <svg aria-hidden="true"><use href="#icon-star"/></svg>
+          <h3>Программа лояльности</h3>
+          <p>Условия будут описаны владельцем.</p>
+          <button class="btn btn-small" type="button" data-service="Сервис">Оставить заявку</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" class="section section-dark reveal">
+    <div class="container">
+      <h2>Доверие и новости</h2>
+      <div class="trust-grid">
+        <article class="trust-card" data-bg="trust-production">
+          <h3>Производство</h3>
+          <p>Демонстрационная карточка о производстве.</p>
+        </article>
+        <article class="trust-card" data-bg="trust-winter">
+          <h3>Тест-драйвы</h3>
+          <p>Материалы и фото добавляет владелец.</p>
+        </article>
+        <article class="trust-card">
+          <h3>Достижения</h3>
+          <p>Подтверждённые материалы подставит владелец.</p>
+        </article>
+      </div>
+      <div id="newsGrid" class="news-grid"></div>
+      
+      <div class="socials" aria-label="Социальные сети">
+        <a href="https://youtube.com/@yury-proai?si=UI4eNtj4qzM4q0Xn" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#icon-youtube"/></svg></a>
+        <a href="https://www.instagram.com/yury.proai?hvrq=dW95ZmJxMmVuMm1k" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+        <a href="https://tiktok.com/@yury.proai" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a>
+        <a href="https://t.me/studiaproai" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#icon-telegram"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section-light reveal">
+    <div class="container">
+      <h2>Частые вопросы</h2>
+      <div id="faqList" class="faq-list"></div>
+    </div>
+  </section>
+
+  <section id="contacts" class="section section-dark reveal">
+    <div class="container">
+      <h2>Заявка</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <label>Имя *<input id="name" name="name" type="text" autocomplete="name" required placeholder="Ваше имя"></label>
+        <label>Телефон *<input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required></label>
+        <label>Модель *
+          <select id="model" name="model" required>
+            <option value="">Выберите модель</option>
+          </select>
+        </label>
+        <label>Локация
+          <select id="center" name="center">
+            <option value="">Любая удобная</option>
+          </select>
+        </label>
+        <label>Тема заявки *
+          <select id="topic" name="topic" required>
+            <option value="">Выберите тему</option>
+            <option>Тест-драйв</option>
+            <option>Кредит или лизинг</option>
+            <option>Наличие и цена</option>
+            <option>Трейд-ин</option>
+            <option>Сервис</option>
+          </select>
+        </label>
+        <label>Канал ответа
+          <select id="channel" name="channel">
+            <option>Telegram</option>
+            <option>Viber</option>
+            <option>Телефон</option>
+            <option>Email</option>
+          </select>
+        </label>
+        <label>Комментарий<textarea id="comment" name="comment" rows="3" placeholder="Вопросы, удобное время, ссылки"></textarea></label>
+        <label class="checkbox-label">
+          <input id="consent" name="consent" type="checkbox" required>
+          <span>Согласен на обработку персональных данных. <a href="#" aria-label="Политика обработки персональных данных">Политика</a></span>
+        </label>
+        <div class="form-actions">
+          <button id="sendTelegram" class="btn btn-primary" type="button">Отправить в Telegram</button>
+          <button id="copyRequest" class="btn btn-ghost" type="button">Скопировать текст заявки</button>
         </div>
-        <div id="newsGrid" class="news-grid"></div>
-        
-        <div class="socials" aria-label="Социальные сети">
-          <a href="https://youtube.com/@yury-proai?si=UI4eNtj4qzM4q0Xn" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#icon-youtube"/></svg></a>
-          <a href="https://www.instagram.com/yury.proai?hvrq=dW95ZmJxMmVuMm1k" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
-          <a href="https://tiktok.com/@yury.proai" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a>
-          <a href="https://t.me/studiaproai" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#icon-telegram"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq" class="section section-light reveal">
-      <div class="container">
-        <h2>Частые вопросы</h2>
-        <div id="faqList" class="faq-list"></div>
-      </div>
-    </section>
-
-    <section id="contacts" class="section section-dark reveal">
-      <div class="container">
-        <h2>Заявка</h2>
-        <form id="contactForm" class="contact-form" novalidate>
-          <label>Имя *<input id="name" name="name" type="text" autocomplete="name" required placeholder="Ваше имя"></label>
-          <label>Телефон *<input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required></label>
-          <label>Модель *
-            <select id="model" name="model" required>
-              <option value="">Выберите модель</option>
-            </select>
-          </label>
-          <label>Локация
-            <select id="center" name="center">
-              <option value="">Любая удобная</option>
-            </select>
-          </label>
-          <label>Тема заявки *
-            <select id="topic" name="topic" required>
-              <option value="">Выберите тему</option>
-              <option>Тест-драйв</option>
-              <option>Кредит или лизинг</option>
-              <option>Наличие и цена</option>
-              <option>Трейд-ин</option>
-              <option>Сервис</option>
-            </select>
-          </label>
-          <label>Канал ответа
-            <select id="channel" name="channel">
-              <option>Telegram</option>
-              <option>Viber</option>
-              <option>Телефон</option>
-              <option>Email</option>
-            </select>
-          </label>
-          <label>Комментарий<textarea id="comment" name="comment" rows="3" placeholder="Вопросы, удобное время, ссылки"></textarea></label>
-          <label class="checkbox-label">
-            <input id="consent" name="consent" type="checkbox" required>
-            <span>Согласен на обработку персональных данных. <a href="#" aria-label="Политика обработки персональных данных">Политика</a></span>
-          </label>
-          <div class="form-actions">
-            <button id="sendTelegram" class="btn btn-primary" type="button">Отправить в Telegram</button>
-            <button id="copyRequest" class="btn btn-ghost" type="button">Скопировать текст заявки</button>
-          </div>
-          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -360,4 +361,18 @@
         </p>
         <p>
           <a href="https://youtube.com/@yury-proai?si=UI4eNtj4qzM4q0Xn" target="_blank" rel="noopener">YouTube</a> ·
-          <a href="https://www.instagram.com/yury.proai?hvrq=dW95ZmJxMmVuMm1k" 
+          <a href="https://www.instagram.com/yury.proai?hvrq=dW95ZmJxMmVuMm1k" target="_blank" rel="noopener">Instagram</a> ·
+          <a href="https://tiktok.com/@yury.proai" target="_blank" rel="noopener">TikTok</a> ·
+          <a href="https://t.me/studiaproai" target="_blank" rel="noopener">Telegram</a>
+        </p>
+      </div>
+      <div>
+        <strong>Документы</strong>
+        <p>Юридическая строка: демонстрационный проект.</p>
+        <p><a href="#">Политика обработки персональных данных</a></p>
+        <p>© <span id="year"></span> Orbita Drive Concept.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
