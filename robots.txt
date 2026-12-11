@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://yuryproai-cpu.github.io/orbita-drive-concept/sitemap.xml
