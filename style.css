@@ -23,6 +23,10 @@ body {
   color: var(--text);
   line-height: 1.5;
 }
+
+/* Жесткое правило для скрытия элементов */
+[hidden] { display: none !important; }
+
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 button, input, select, textarea { font: inherit; }
