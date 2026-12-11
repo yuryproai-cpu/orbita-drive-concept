@@ -24,7 +24,7 @@ body {
   line-height: 1.5;
 }
 
-/* Жесткое правило для скрытия элементов */
+/* Жесткое правило для скрытия элементов (для работы фильтров) */
 [hidden] { display: none !important; }
 
 a { color: inherit; }
@@ -63,7 +63,7 @@ button { cursor: pointer; }
 .desktop-nav a:hover { color: var(--accent-soft); }
 .header-actions { display: flex; align-items: center; gap: 16px; }
 
-/* Жестко фиксируем размер иконок в шапке ПК */
+/* Иконки соцсетей в шапке ПК */
 .header-socials { display: flex; gap: 8px; }
 .header-socials a { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); transition: color 0.2s; }
 .header-socials a:hover { color: var(--accent-soft); }
@@ -99,17 +99,19 @@ button { cursor: pointer; }
 .section-light .btn-ghost { border-color: #cbd5e1; color: #111827; }
 .btn-small { min-height: 44px; padding: 8px 14px; font-size: .9rem; }
 
-/* Hero */
+/* Hero (ИСПРАВЛЕНО: убрано центрирование, добавлены отступы) */
 .hero {
   min-height: 78vh;
-  display: flex;
-  align-items: center;
+  padding-top: 100px; /* Отступ сверху, чтобы текст не прятался под шапкой */
+  padding-bottom: 80px;
   background:
     linear-gradient(100deg, rgba(14,17,22,.92), rgba(14,17,22,.55)),
-    url("assets/images/hero-16x9.webp") center / cover no-repeat,
+    url("assets/images/hero-16x9.webp") center top / cover no-repeat,
     linear-gradient(135deg, #0E1116, #1F2630 55%, #2E7CF6);
 }
-.hero-content { padding-top: 72px; padding-bottom: 72px; }
+.hero-content { 
+  /* Убрали старые padding-top и padding-bottom, теперь они у .hero */
+}
 .hero h1 { max-width: 900px; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.1; margin: 0 0 16px; }
 .hero-subtitle { max-width: 720px; color: var(--muted); font-size: 1.1rem; }
 .hero-promo { color: var(--promo); max-width: 720px; }
@@ -296,18 +298,22 @@ button { cursor: pointer; }
 
 /* Медиа-запросы (Адаптивность) */
 @media (max-width: 900px) {
-  .desktop-nav { display: none; } /* Скрываем десктопное меню */
-  .header-socials { display: none; } /* Скрываем соцсети в шапке */
-  .header-actions .btn { display: none; } /* Скрываем кнопку "Тест-драйв" в шапке */
-  .menu-toggle { display: inline-flex; } /* Показываем кнопку "Меню" */
+  .desktop-nav { display: none; }
+  .header-socials { display: none; }
+  .header-actions .btn { display: none; }
+  .menu-toggle { display: inline-flex; }
 }
 
 @media (max-width: 767px) {
   .section { padding: 48px 0; }
+  
+  /* Мобильная адаптация Hero */
   .hero {
+    padding-top: 80px; /* Уменьшаем отступ для мобилки, но оставляем заголовок под шапкой */
+    padding-bottom: 60px;
     background:
       linear-gradient(100deg, rgba(14,17,22,.94), rgba(14,17,22,.65)),
-      url("assets/images/hero-9x16.webp") center / cover no-repeat,
+      url("assets/images/hero-9x16.webp") center top / cover no-repeat,
       linear-gradient(135deg, #0E1116, #1F2630 55%, #2E7CF6);
   }
   .hero-advantages { grid-template-columns: 1fr; }
