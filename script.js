@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var CONTACT_TELEGRAM = 'PLACEHOLDER_TELEGRAM';
+  var CONTACT_TELEGRAM = 'Yury_yurlov';
 
   var CARS = [
     {
@@ -168,8 +168,9 @@
     var grid = document.getElementById('modelsGrid');
     if (!grid) return;
     grid.innerHTML = CARS.map(function (car) {
+      var altText = 'Orbita Drive ' + car.name + ' - ' + car.tagline;
       return '<article class="model-card" data-cat="' + car.cat + '">' +
-        '<div class="model-media"><img src="' + car.image + '" alt="' + car.name + '" loading="lazy"></div>' +
+        '<div class="model-media"><img src="' + car.image + '" alt="' + altText + '" loading="lazy"></div>' +
         '<span class="badge">' + car.badge + '</span>' +
         '<h3>' + car.name + '</h3>' +
         '<p class="tagline">' + car.tagline + '</p>' +
@@ -220,7 +221,7 @@
     if (!grid) return;
     grid.innerHTML = NEWS.map(function (n) {
       return '<article class="news-card">' +
-        '<div class="news-media"><img src="' + n.image + '" alt="Новость" loading="lazy"></div>' +
+        '<div class="news-media"><img src="' + n.image + '" alt="Демонстрационное превью новости" loading="lazy"></div>' +
         '<time>' + n.date + '</time>' +
         '<h3>' + n.title + '</h3>' +
         '<p>' + n.text + '</p>' +
